@@ -2,7 +2,7 @@
  TUTO : HÉBERGER ET UTILISER LE SCRIPT ER (mobile + PC)
 =====================================================================
 
-Ce que fait le script (fichier er19.js)
+Ce que fait le script (fichier er20.js)
 --------------------------------------
 - Affiche Eruda (outil d'inspection) et permet de modifier le texte de la page.
 - Masque les textes du type "vrais profits", "argent réel", "Real profit", "Good job", etc., ainsi que l'encadré
@@ -31,10 +31,10 @@ navigateur contient seulement une petite ligne qui le charge.
 1) Va sur github.com et connecte-toi.
 2) Ouvre ton dépôt : princegnivo / er.js   (il doit être en "Public").
 3) Touche/clique "Add file" puis "Upload files".
-4) Choisis le fichier er19.js, puis "Commit changes".
+4) Choisis le fichier er20.js, puis "Commit changes".
    (Garde les anciens fichiers, ils ne gênent pas.)
 5) L'adresse du fichier est alors :
-   https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er19.js
+   https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er20.js
 
 Vérification : ouvre cette adresse dans le navigateur. Tu dois voir du code
 qui commence par  (function(){if(window._er3)
@@ -47,7 +47,7 @@ S'il commence par "javascript:", ce n'est pas le bon fichier.
 ---------------------------------------------------------------------
 Copie-colle ce code en UNE SEULE LIGNE :
 
-javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er19.js?v='+Date.now();document.body.appendChild(s)})();
+javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er20.js?v='+Date.now();document.body.appendChild(s)})();
 
 Le "?v=" + Date.now() force le téléchargement d'une version fraîche à chaque
 fois, donc ton navigateur ne garde pas d'ancienne copie.
@@ -110,7 +110,7 @@ Commandes à taper dans la console d'Eruda :
 
 
 ---------------------------------------------------------------------
- 6. RÉGLAGES (à changer dans le fichier er19.js sur GitHub)
+ 6. RÉGLAGES (à changer dans le fichier er20.js sur GitHub)
 ---------------------------------------------------------------------
   var PH=50;          hauteur du bouton Classic mode de la barre du bas
   var TBMODE='hide';  barre du haut : 'hide' = masquée pour de bon (X compris),
@@ -120,7 +120,7 @@ Commandes à taper dans la console d'Eruda :
   stroke-width="3.2"  épaisseur de l'anneau (dans la partie av())
   .84                 réduction de la photo (plus petit = plus d'espace sombre)
 
-Pour modifier : sur GitHub, ouvre er19.js, touche l'icône crayon, change la
+Pour modifier : sur GitHub, ouvre er20.js, touche l'icône crayon, change la
 valeur, puis "Commit changes". Puis voir la section 7 pour le cache.
 
 
@@ -132,9 +132,9 @@ jsDelivr garde chaque fichier en cache jusqu'à 12 heures. Deux méthodes :
 Méthode A (la plus simple) : envoie la nouvelle version sous un NOUVEAU nom
 (er20.js, er21.js...) et change le nom dans le favori ER. Aucun cache possible.
 
-Méthode B : remplace le fichier er19.js sur GitHub (même nom), puis ouvre :
-  https://purge.jsdelivr.net/gh/princegnivo/er.js@main/er19.js
-Tu dois voir "status": "finished" et le chemin qui se termine par er19.js.
+Méthode B : remplace le fichier er20.js sur GitHub (même nom), puis ouvre :
+  https://purge.jsdelivr.net/gh/princegnivo/er.js@main/er20.js
+Tu dois voir "status": "finished" et le chemin qui se termine par er20.js.
 (Si ton navigateur propose de télécharger un fichier, ignore-le.)
 Vérifie bien que l'adresse se termine par le BON nom de fichier.
 
@@ -147,7 +147,7 @@ Ensuite, recharge Pocket Option avant de retoucher ER.
 Rien ne s'affiche (pas d'Eruda) :
   - L'adresse du favori doit commencer par javascript:
   - Pour tester, mets ce code dans un favori DIAG1 :
-    javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er19.js?v='+Date.now();s.onload=function(){alert('charge')};s.onerror=function(){alert('erreur de chargement')};document.body.appendChild(s)})();
+    javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er20.js?v='+Date.now();s.onload=function(){alert('charge')};s.onerror=function(){alert('erreur de chargement')};document.body.appendChild(s)})();
     "erreur de chargement" = le fichier n'est pas accessible (voir section 1).
 
 Eruda s'affiche mais l'anneau doré ne change pas :
@@ -173,7 +173,7 @@ La barre du haut (arrondie, vide, avec le X) reste visible :
 
 Des icônes ont disparu (avatar, cadeau, portefeuille...) :
   - Recharge simplement la page : le script n'est pas permanent, tout revient.
-  - Utilise la dernière version du fichier (er19.js ou plus récent) et envoie une capture.
+  - Utilise la dernière version du fichier (er20.js ou plus récent) et envoie une capture.
 
 Ça marchait puis ça ne marche plus :
   - Pocket Option a peut-être changé son affichage. Envoie une capture.
@@ -204,7 +204,7 @@ Un favori ne se lance que quand on le touche, et il est perdu à chaque
 rechargement de la page. Pour que le script se lance tout seul à chaque
 chargement de Pocket Option, il faut une extension de navigateur qui
 exécute un "userscript". Fichier fourni : er.user.js (petit chargeur qui
-va chercher er19.js sur GitHub avec l'option ?auto=1).
+va chercher er20.js sur GitHub avec l'option ?auto=1).
 
 En mode automatique : le script s'applique seul (anneau, barre masquée,
 textes masqués...), mais Eruda reste caché au départ. Pour l'ouvrir,
@@ -244,7 +244,7 @@ un site miroir), ajoute une ligne "// @match" avec cette adresse dans
 l'en-tête du fichier er.user.js.
 
 Mettre à jour en mode automatique :
- - Le chargeur pointe vers er19.js. Pour une nouvelle version, envoie-la
+ - Le chargeur pointe vers er20.js. Pour une nouvelle version, envoie-la
    sur GitHub sous un nouveau nom (er20.js) puis change le nom dans la
    ligne "s.src = ..." de er.user.js (une seule ligne à modifier).
  - Ou garde le même nom et rafraîchis le cache (section 7, méthode B).
@@ -256,3 +256,40 @@ Dépannage du mode automatique :
    ça répond avec du texte, le script tourne bien.
  - Si les deux (favori + auto) sont lancés, ce n'est pas grave : le favori
    ne fait qu'afficher ou masquer Eruda.
+
+
+---------------------------------------------------------------------
+ 11. ARACHNE (l'araignée de la stratégie LZ) - fichier er20.js
+---------------------------------------------------------------------
+Mise en place : envoie er20.js sur GitHub, change le nom dans le favori ER
+(et dans er.user.js si tu utilises le lancement automatique). Une petite
+icône d'araignée apparaît sur le côté de l'écran (déplaçable) : touche-la pour
+ouvrir le panneau.
+
+Ce qu'elle fait
+ - Elle applique la stratégie LZ : zones de liquidité sur les bougies M1,
+   confirmation en S5 (avalement, inside bar, étoile, pin bar).
+ - Elle dessine chaque zone elle-même, en marchant sur 8 pattes, sous tes yeux.
+   Pendant ce dessin (quelques secondes) l'écran est verrouillé : tu ne peux
+   pas dessiner. Le panneau reste utilisable (bouton Arrêter).
+ - Quand un pattern est confirmé sur une zone : étiquette CALL / PUT avec le
+   score, visible 25 s. Elle ne passe AUCUN ordre.
+ - Silencieuse : aucun envoi (ni Telegram, ni réseau), aucun son.
+ - Case "Marchés réels uniquement" (cochée par défaut) : sur une paire OTC,
+   aucune zone, aucun signal ; elle se promène sur tout l'écran.
+   Décochée : la stratégie s'applique aussi à l'OTC (elle n'a pas été
+   conçue pour ça).
+
+Première utilisation
+ 1) Attends que le statut indique le nombre de bougies M1 (30 minimum).
+    Si l'historique n'a pas été capté : change de paire puis reviens.
+    Le flux de prix est capté au plus tard ~30 s après le lancement.
+ 2) Touche "Calibrer" : touche la ligne du prix actuel, puis une autre
+    graduation de l'axe des prix et tape son prix. (Le graphique est un
+    canvas : c'est la seule façon de relier prix et écran.)
+ 3) Si l'échelle verticale du graphique bouge (zoom, échelle automatique) et
+    que les zones ne collent plus : "Recaler" (1 tap sur la ligne du prix)
+    ou "Calibrer".
+Boutons : Arrêter / Démarrer, Calibrer, Recaler, Effacer zones.
+Console d'Eruda : _arachne.status (état), _arachne.ppm = 6 (pixels par minute,
+pour régler où commencent les zones vers la gauche).
