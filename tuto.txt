@@ -1,0 +1,446 @@
+=====================================================================
+ TUTO : HÉBERGER ET UTILISER LE SCRIPT ER (mobile + PC)
+=====================================================================
+
+Ce que fait le script (fichier er22.js)
+--------------------------------------
+- Affiche Eruda (outil d'inspection) et permet de modifier le texte de la page.
+- Masque les textes du type "vrais profits", "argent réel", "Real profit", "Good job", etc., ainsi que l'encadré
+  "Cette section n'est disponible que pour les comptes réels" (Trading Social), partout où il apparaît.
+- Notifications (PC) : la fenêtre de notification en bas du graphique (barre arrondie avec le X) est masquée, ainsi que les autres notifications.
+- Bouton Classic mode : forcé visible aussi sur PC / MacBook (Chrome). Si la page n'a pas ce bouton, un bouton "Classic mode" est ajouté au-dessus de "Trades" (barre latérale droite).
+- Barre du bas : répartit les boutons (Transactions, Signaux, Classic mode...). [mobile, mode portrait]
+  En mode paysage, le menu est vertical à droite : le script le laisse tel que Pocket Option l'affiche
+  (il rétablit l'affichage d'origine quand tu tournes le téléphone) et s'assure seulement que
+  le bouton Classic mode est visible.
+- Barre arrondie vide du haut (celle avec le X, un élément nommé "notification") : la masque complètement (ou la réduit à une ligne,
+  voir réglage TBMODE). Les messages de notification de cette zone sont donc masqués aussi. [mobile uniquement]
+- Avatar : anneau doré épais + badge étoile, comme sur le profil Guru. [mobile et PC]
+
+Important : tout a été testé sur des pages simulées, et sur ton iPhone pour
+la version précédente (er2.js). La partie PC n'a PAS été testée sur le vrai
+site Pocket Option. Si l'anneau ne s'affiche pas sur PC, voir la section 8.
+
+
+---------------------------------------------------------------------
+ 1. HÉBERGEMENT (une seule fois, sur GitHub)
+---------------------------------------------------------------------
+Le principe : le fichier est mis en ligne sur GitHub, et le favori de ton
+navigateur contient seulement une petite ligne qui le charge.
+
+1) Va sur github.com et connecte-toi.
+2) Ouvre ton dépôt : princegnivo / er.js   (il doit être en "Public").
+3) Touche/clique "Add file" puis "Upload files".
+4) Choisis le fichier er22.js, puis "Commit changes".
+   (Garde les anciens fichiers, ils ne gênent pas.)
+5) L'adresse du fichier est alors :
+   https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er22.js
+
+Vérification : ouvre cette adresse dans le navigateur. Tu dois voir du code
+qui commence par  (function(){if(window._er3)
+S'il commence par "javascript:", ce n'est pas le bon fichier.
+(Si tu viens de mettre le fichier et que tu vois une erreur 404, attends une minute.)
+
+
+---------------------------------------------------------------------
+ 2. LE CODE DU FAVORI (le même sur mobile et sur PC)
+---------------------------------------------------------------------
+Copie-colle ce code en UNE SEULE LIGNE :
+
+javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er22.js?v='+Date.now();document.body.appendChild(s)})();
+
+Le "?v=" + Date.now() force le téléchargement d'une version fraîche à chaque
+fois, donc ton navigateur ne garde pas d'ancienne copie.
+
+Attention : certaines applications retirent le début "javascript:" quand on
+colle. Vérifie que l'adresse du favori commence bien par javascript:
+
+
+---------------------------------------------------------------------
+ 3. INSTALLER LE FAVORI SUR MOBILE (iPhone)
+---------------------------------------------------------------------
+1) Ouvre n'importe quelle page dans le navigateur (par exemple pocketoption.com).
+2) Touche le bouton Partager, puis "Ajouter aux favoris". Nom : ER. Enregistre.
+3) Ouvre tes favoris, touche "Modifier", puis touche le favori ER.
+4) Efface son adresse et colle le code de la section 2. Enregistre.
+
+Sur Android (Chrome) : ajoute la page en favori (menu ... puis l'étoile),
+puis modifie le favori de la même façon (menu ... > Favoris > Modifier).
+Sous Android, si le favori ne s'exécute pas depuis la liste, tape ER dans la
+barre d'adresse et choisis la suggestion du favori.
+
+
+---------------------------------------------------------------------
+ 4. INSTALLER LE FAVORI SUR PC
+---------------------------------------------------------------------
+Chrome / Edge :
+1) Affiche la barre de favoris : Ctrl + Maj + B.
+2) Clic droit sur la barre > "Ajouter une page" (Chrome) ou "Ajouter un favori" (Edge).
+3) Nom : ER. URL : colle le code de la section 2. Enregistre.
+
+Firefox :
+1) Affiche la barre : Ctrl + Maj + B.
+2) Clic droit sur la barre > "Ajouter un marque-page".
+3) Nom : ER. Adresse : colle le code de la section 2. Enregistre.
+
+Safari (Mac) : crée d'abord un favori d'une page quelconque, puis
+Favoris > Modifier les favoris, double-clique l'adresse et colle le code.
+
+
+---------------------------------------------------------------------
+ 5. UTILISATION
+---------------------------------------------------------------------
+1) Ouvre Pocket Option et connecte-toi.
+2) Attends que la page soit entièrement chargée (graphique visible).
+3) Touche/clique le favori ER UNE SEULE FOIS. Eruda s'affiche, et les
+   modifications s'appliquent (elles sont réappliquées toutes les 0,5 s).
+4) Retoucher ER ensuite affiche ou masque Eruda, sans recharger le script.
+
+Si tu veux repartir de zéro (par exemple après une mise à jour du fichier) :
+recharge la page (bouton de rechargement), puis touche ER une fois.
+
+Commandes à taper dans la console d'Eruda :
+  h()           masque Eruda
+  e()           active / désactive l'édition du texte de la page
+  _erClear()    efface les modifications de texte enregistrées
+  _avInfo       indique l'élément détecté comme avatar (utile pour dépanner)
+  _tbInfo       indique combien de barres du haut ont été trouvées
+  _ntInfo       indique combien de notifications ont été masquées (PC)
+  _cmInfo       indique l'état du bouton Classic mode (utile sur PC)
+
+
+---------------------------------------------------------------------
+ 6. RÉGLAGES (à changer dans le fichier er22.js sur GitHub)
+---------------------------------------------------------------------
+  var PH=50;          hauteur du bouton Classic mode de la barre du bas
+  var TBMODE='hide';  barre du haut : 'hide' = masquée pour de bon (X compris),
+                      'line' = réduite à une ligne fine
+  var TH=4;           épaisseur de la ligne si TBMODE='line'
+  var GC='#e0a43f';   couleur de l'anneau doré et de l'étoile
+  stroke-width="3.2"  épaisseur de l'anneau (dans la partie av())
+  .84                 réduction de la photo (plus petit = plus d'espace sombre)
+
+Pour modifier : sur GitHub, ouvre er22.js, touche l'icône crayon, change la
+valeur, puis "Commit changes". Puis voir la section 7 pour le cache.
+
+
+---------------------------------------------------------------------
+ 7. METTRE À JOUR LE SCRIPT (et le cache)
+---------------------------------------------------------------------
+jsDelivr garde chaque fichier en cache jusqu'à 12 heures. Deux méthodes :
+
+Méthode A (la plus simple) : envoie la nouvelle version sous un NOUVEAU nom
+(er22.js, er22.js...) et change le nom dans le favori ER. Aucun cache possible.
+
+Méthode B : remplace le fichier er22.js sur GitHub (même nom), puis ouvre :
+  https://purge.jsdelivr.net/gh/princegnivo/er.js@main/er22.js
+Tu dois voir "status": "finished" et le chemin qui se termine par er22.js.
+(Si ton navigateur propose de télécharger un fichier, ignore-le.)
+Vérifie bien que l'adresse se termine par le BON nom de fichier.
+
+Ensuite, recharge Pocket Option avant de retoucher ER.
+
+
+---------------------------------------------------------------------
+ 8. DÉPANNAGE
+---------------------------------------------------------------------
+Rien ne s'affiche (pas d'Eruda) :
+  - L'adresse du favori doit commencer par javascript:
+  - Pour tester, mets ce code dans un favori DIAG1 :
+    javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/princegnivo/er.js@main/er22.js?v='+Date.now();s.onload=function(){alert('charge')};s.onerror=function(){alert('erreur de chargement')};document.body.appendChild(s)})();
+    "erreur de chargement" = le fichier n'est pas accessible (voir section 1).
+
+Eruda s'affiche mais l'anneau doré ne change pas :
+  - Crée un favori DIAG2 avec ce code, et touche-le APRÈS ER :
+    javascript:alert(window._avInfo+' | iw='+innerWidth+' | dpr='+devicePixelRatio)
+  - "undefined" = c'est une ancienne version qui tourne : recharge la page,
+    change le nom du fichier (section 7, méthode A), retouche ER.
+  - "avatar introuvable" = l'avatar n'est pas reconnu : envoie une capture
+    de l'écran et le texte de l'alerte pour qu'on ajuste la détection.
+    (C'est le cas le plus probable sur PC, la partie PC n'ayant pas pu
+    être testée sur le vrai site.)
+
+La barre du haut (arrondie, vide, avec le X) reste visible :
+  - Elle n'est traitée que sur mobile, et uniquement dans un onglet de navigateur.
+    Dans une icône d'écran d'accueil ouverte en "app web", aucun favori ne
+    peut se lancer : le script ne tourne donc pas.
+  - Elle n'apparaît qu'à certains moments. Retouche ER quand elle est visible.
+  - Dans la console d'Eruda, tape  _tbInfo  : "barres=1" ou plus = la barre
+    a été trouvée ; "barres=0" = pas trouvée.
+  - Si "barres=0", crée un favori DIAG3 avec ce code et touche-le quand la
+    barre est affichée, puis envoie le texte de l'alerte :
+    javascript:(function(){var o=[],vw=innerWidth,vh=innerHeight,els=document.querySelectorAll('body *');for(var i=0;i<els.length;i++){var e=els[i],r=e.getBoundingClientRect();if(r.width<vw*.7||r.height<8||r.height>150||r.top<0||r.top>vh*.5)continue;var c=getComputedStyle(e);o.push(e.tagName+'.'+String(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className).slice(0,20)+' h'+Math.round(r.height)+' t'+Math.round(r.top)+' rad'+c.borderTopLeftRadius+' txt'+(e.textContent||'').trim().length)}alert('iw='+vw+' '+o.slice(0,12).join(' | '))})();
+
+Des icônes ont disparu (avatar, cadeau, portefeuille...) :
+  - Recharge simplement la page : le script n'est pas permanent, tout revient.
+  - Utilise la dernière version du fichier (er22.js ou plus récent) et envoie une capture.
+
+Ça marchait puis ça ne marche plus :
+  - Pocket Option a peut-être changé son affichage. Envoie une capture.
+
+Sur PC, la barre du bas ne change rien :
+  - Normal : cette barre n'existe pas dans la version PC du site.
+  - Le bouton Classic mode est lui forcé visible sur PC. Si tu ne le vois pas, tape _cmInfo dans la console d'Eruda et envoie le texte.
+
+
+---------------------------------------------------------------------
+ 9. SÉCURITÉ
+---------------------------------------------------------------------
+- Ce script s'exécute dans ta page Pocket Option, avec ta session. Celui
+  qui peut modifier le fichier sur GitHub contrôle ce qui tourne sur ton
+  compte. Protège ton compte GitHub : mot de passe solide + double
+  authentification.
+- N'utilise pas ce favori sur un ordinateur qui n'est pas le tien.
+- Ne colle jamais dans ton navigateur un code "javascript:" reçu d'une
+  autre personne sans le faire relire.
+- Ce script ne change que l'AFFICHAGE sur ton écran. Il ne modifie ni ton
+  solde réel, ni tes opérations, ni ce que voit Pocket Option.
+
+
+---------------------------------------------------------------------
+ 10. LANCEMENT AUTOMATIQUE (le script se lance seul, même après actualisation)
+---------------------------------------------------------------------
+Un favori ne se lance que quand on le touche, et il est perdu à chaque
+rechargement de la page. Pour que le script se lance tout seul à chaque
+chargement de Pocket Option, il faut une extension de navigateur qui
+exécute un "userscript". Fichier fourni : er.user.js (petit chargeur qui
+va chercher er22.js sur GitHub avec l'option ?auto=1).
+
+En mode automatique : le script s'applique seul (anneau, barre masquée,
+textes masqués...), mais Eruda reste caché au départ. Pour l'ouvrir,
+touche ton favori ER : il affiche / masque Eruda.
+
+iPhone / iPad (Safari uniquement) :
+ 1) App Store : installe l'app gratuite "Userscripts".
+ 2) Ouvre-la, touche "Set Userscripts Directory" et choisis (ou crée) un
+    dossier dans Fichiers, par exemple "Userscripts".
+ 3) Réglages > Apps > Safari > Extensions > Userscripts : active-la, puis
+    mets l'accès sur "Autoriser" pour pocketoption.com (ou "Toujours autoriser").
+ 4) Mets le fichier er.user.js dans ce dossier (depuis Fichiers : copie/
+    déplace le fichier reçu dans le dossier Userscripts).
+    Autre méthode : dans l'app Userscripts, bouton "+" > nouveau script,
+    et colle le contenu de er.user.js.
+ 5) Ouvre Pocket Option dans Safari. Pour vérifier : touche le bouton "aA"
+    (ou l'icône de page dans la barre d'adresse) > Userscripts : le script
+    "ER Pocket Option" doit être listé et activé.
+ 6) Recharge la page : le script se lance tout seul.
+
+Limites sur iPhone :
+ - Ça ne marche que dans Safari. Pas dans Chrome, ni dans une icône
+   d'écran d'accueil ouverte en "app web" (aucune extension n'y tourne).
+   Si tu veux une icône d'écran d'accueil : refais-la avec l'option
+   "Ouvrir en tant qu'app web" désactivée, pour qu'elle ouvre Safari.
+
+PC :
+ - Chrome / Edge / Firefox : installe l'extension Tampermonkey (ou Violentmonkey).
+ - Clique sur l'icône de l'extension > "Créer un script", efface le
+   contenu, colle le contenu de er.user.js, puis Fichier > Enregistrer.
+ - Ouvre Pocket Option sur pocketoption.com : le script se lance seul.
+   (Chrome récent : active "Mode développeur" ou "Autoriser les scripts
+   utilisateur" dans les paramètres de l'extension si Tampermonkey le demande.)
+
+Si Pocket Option utilise une autre adresse que pocketoption.com (par exemple
+un site miroir), ajoute une ligne "// @match" avec cette adresse dans
+l'en-tête du fichier er.user.js.
+
+Mettre à jour en mode automatique :
+ - Le chargeur pointe vers er22.js. Pour une nouvelle version, envoie-la
+   sur GitHub sous un nouveau nom (er22.js) puis change le nom dans la
+   ligne "s.src = ..." de er.user.js (une seule ligne à modifier).
+ - Ou garde le même nom et rafraîchis le cache (section 7, méthode B).
+
+Dépannage du mode automatique :
+ - Rien ne change : vérifie que l'extension est activée pour pocketoption.com
+   (étape 3) et que le script est bien listé dans "aA" > Userscripts.
+ - Tape _avInfo dans la console d'Eruda (ouvert avec le favori ER) : si
+   ça répond avec du texte, le script tourne bien.
+ - Si les deux (favori + auto) sont lancés, ce n'est pas grave : le favori
+   ne fait qu'afficher ou masquer Eruda.
+
+
+---------------------------------------------------------------------
+ 11. ARACHNE v5 (fichier er30.js) - guide pas à pas
+---------------------------------------------------------------------
+MISE EN PLACE
+  Envoie er30.js sur GitHub et mets ce nom dans ton favori ER (er.user.js pointe
+  déjà dessus). Ouvre Pocket Option : l'araignée descend sur son fil, et une
+  petite icône apparaît sur le côté (déplaçable). Touche l'icône = panneau.
+
+CE QUE FAIT ARACHNE
+  - Stratégie LZ : zones de liquidité sur les bougies M1, confirmation en S5
+    (avalement, inside bar, étoile, pin bar). Signal visuel CALL / PUT (25 s).
+  - Elle LIT le graphique toute seule (calibrage automatique) : plus de calibrage
+    manuel, elle suit l'échelle et reconnaît bougies 5 s / 1 min / etc.
+    (bouton "Calibrer" = secours si la lecture échoue).
+  - Elle passe en bougies 1 min pour tracer les zones, puis revient en bougies
+    5 s pour la confirmation (si tu lui as appris, voir ci-dessous).
+  - Elle trace les zones elle-même (calque Arachne ou VRAIE zone avec l'outil
+    rectangle de Pocket Option) ; pendant ce temps l'écran est verrouillé.
+  - Silencieuse : aucun envoi réseau, aucun son, aucun Telegram. Elle ne passe
+    JAMAIS d'ordre.
+
+ETAPE 1 - CONFIGURER (une seule fois, c'est mémorisé)
+  Panneau > Configurer > "Tout (conseillé)". Une bulle te guide (bouton ↕ pour
+  la déplacer). Tu fais les gestes avec tes doigts / ta souris, elle regarde :
+   1) mets le graphique en bougies de 1 minute          > Suivant
+   2) mets le graphique en bougies de 5 secondes        > Suivant
+   3) choisis l'outil rectangle                         > Suivant
+   4) trace un rectangle                                > Suivant
+   5) si l'outil reste actif, touche ce qui le coupe    > Suivant / Passer
+   6) touche ton rectangle puis le bouton Supprimer     > Suivant / Passer
+  Puis elle fait un ESSAI toute seule et te demande de confirmer (Oui / Non).
+  Tu peux aussi n'apprendre que "Bougies 1 min / 5 s" (zones en calque) ou que
+  "Outil rectangle". L'apprentissage reste en mémoire : pas à le refaire.
+  (Panneau > "Oublier l'apprentissage" pour repartir de zéro.)
+
+ETAPE 2 - CHOISIR
+  Cases Réel et OTC : coche ce que tu veux analyser (Réel coché par défaut).
+  Une catégorie décochée : l'araignée se promène, rien n'est analysé.
+  "Dessin" : Arachne (calque) ou Outil Pocket Option.
+  "Bascule auto 1 min / 5 s" : activée après l'apprentissage des bougies.
+  Quand tu coches OTC, elle recharge l'historique en basculant les bougies.
+
+OVERLAY GAINS / PERTES (silencieux, transparent)
+  o()            active / désactive l'overlay
+  o('gain') o('perte') o('serie')   aperçus
+  Après chaque trade clôturé, un écran "TRADE GAGNÉ +x.xx $" ou "TRADE PERDU"
+  apparaît en transparence (rayons, éclats, confettis / éclats rouges, série
+  dorée à partir de 3 gains) puis disparaît seul. Il ne bloque aucun appui.
+
+CONSOLE (Eruda)
+  a()   masque / affiche l'icône ET l'araignée (masquée = plus aucune action)
+  o()   active / désactive l'overlay gains/pertes
+
+A SAVOIR
+  - Si Pocket Option ignore les appuis simulés, l'essai répond Non et Arachne
+    reste en mode calque : rien n'est cassé.
+  - Après un rechargement, d'anciennes zones tracées avec l'outil peuvent rester
+    sur le graphique (elle ne s'en souvient pas).
+  - Si Pocket Option change d'interface (boutons déplacés) : Configurer à nouveau.
+  - Les signaux sur OTC ne reposent pas sur de vrais ordres : fiabilité moindre.
+
+
+---------------------------------------------------------------------
+ 12. NOUVEAUTES v5 : ELLE LIT L'ECRAN (plus à l'aveugle)
+---------------------------------------------------------------------
+ - Menus : après avoir changé les bougies ou choisi l'outil, elle VERIFIE que
+   rien n'est resté ouvert (fenêtre "Délais", menu d'outils...) et le referme
+   (bouton x, touche Echap, ou appui sur le fond assombri).
+ - Bougies : elle lit le texte des boutons (S5, M1...) et le titre "Délais (S5)",
+   et contrôle la période en lisant les bougies du graphique. Si un appui appris
+   est introuvable, elle cherche le bouton par son texte. Même sans apprentissage,
+   elle peut basculer 1 min / 5 s : elle te demande l'accord UNE fois.
+ - Données : en plus des prix, elle lit les bougies toutes faites que la page
+   reçoit (historique), donc l'historique 1 min est souvent prêt tout de suite.
+ - Panneau : la ligne grise "Flux : ..." montre ce qu'elle reçoit (ticks, bougies,
+   sockets, M1/S5 de la paire). Si l'analyse ne démarre pas, envoie-moi cette ligne
+   et le statut juste au-dessus.
+ - Zones : une zone au même niveau de prix n'est plus retracée en double.
+ - Zoom : les doubles appuis ne zooment plus la page (touch-action).
+
+
+---------------------------------------------------------------------
+ 13. NOUVEAUTES er30 (d'après tes captures de la console)
+---------------------------------------------------------------------
+ CONSTAT sur Pocket Option : les prix arrivent (updateStream), mais la page ne
+ renvoie pas d'historique à l'extension, et le graphique est un canvas illisible.
+ - Mémoire : prix et bougies sont sauvegardés toutes les 15 s et restaurés après un
+   rechargement (si moins de 5 min d'écart). Ne perds plus tes minutes accumulées.
+ - Pas d'historique : l'araignée essaie UNE fois de le recharger (bascule des
+   bougies), puis arrête d'insister et accumule les prix. Le statut indique les
+   minutes restantes (30 bougies 1 min nécessaires).
+ - Canvas illisible : elle lit les chiffres de l'axe des prix s'ils sont du texte,
+   sinon le statut le dit et il faut Calibrer (2 appuis).
+ - Elle écoute aussi les messages envoyés au worker du graphique (s'il y en a un).
+ - Panneau : la ligne "Flux" affiche worker, canvas illisible, restauré.
+
+
+---------------------------------------------------------------------
+ 14. NOUVEAUTES er30 : HISTORIQUE DEMANDE A POCKET OPTION
+---------------------------------------------------------------------
+ D'après BinaryOptionsTools-v2 (le zip) : Pocket Option comprend la requête
+ loadHistoryPeriod {asset, period, time, index, offset}, et répond par pages
+ de ticks ou de bougies. Arachne l'envoie elle-même sur la socket de la page
+ (lecture seule, comme le fait la page), quand il manque des bougies 1 min.
+ - Pages de 1000 s remontant dans le temps, pause de 300 ms entre deux demandes,
+   8 pages maximum, abandon après 12 s sans réponse.
+ - Case "Demander l'historique (lecture seule)" : décochée = aucune demande.
+ - Si la page ne répond pas : repli sur l'ancienne méthode (bascule de bougies)
+   puis accumulation des prix.
+ - Panneau, ligne grise : "historique : terminé · 3 page(s), 3000 lignes (ticks)"
+   ou "sans réponse".
+ - Calibrage : invite rarement (1 fois / 10 min), un calibrage manuel un peu
+   ancien est toléré en mode calque, et les bougies ne sont plus basculées
+   automatiquement quand l'échelle ne peut pas être relue (elle changerait).
+
+
+---------------------------------------------------------------------
+ 15. NOUVEAUTES er30 : LECTURE DE L'ECHELLE PAR LES TEXTES DESSINES
+---------------------------------------------------------------------
+ Le graphique est une image que la page ne laisse pas lire. Mais pour écrire les
+ chiffres de l'axe (0.49800...) et les heures (23:04...), Pocket Option appelle
+ fillText sur le canvas. Arachne écoute ces appels (lecture seule, rien n'est
+ modifié) : prix -> hauteur à l'écran, heures -> position horizontale.
+ - Résultat : calibrage automatique, qui suit l'échelle, sans les 2 appuis.
+ - Panneau, ligne grise : "textes dessinés N (prix P, heures H)".
+   Si N reste à 0, le graphique ne passe pas par ce canal : calibrage manuel.
+ - Le SSID (session) n'est JAMAIS utilisé ni lu par Arachne. Ne le partage pas.
+
+
+---------------------------------------------------------------------
+ 16. NOUVEAUTES er30 : GRAPHIQUE WEBGL (cas de Pocket Option)
+---------------------------------------------------------------------
+ Constat sur ton téléphone : l'historique arrive (loadHistoryPeriodFast, bougies),
+ l'analyse tourne, mais le graphique est en WebGL (pas de contexte 2D), donc ni
+ pixels ni textes n'étaient lisibles.
+ - Arachne prend maintenant une copie du dessin WebGL juste après chaque dessin
+   du graphique (avant l'affichage), lit les bougies vertes / rouges et les
+   rapproche des bougies connues : échelle des prix, position des bougies et
+   période affichée (5 s, 1 min...). Calibrage 100 % automatique, qui suit l'échelle.
+ - Panneau : pastille "Calibrage auto" verte = lecture réussie. Ligne grise :
+   "WebGL lu" ou "WebGL illisible (erreur)". Sans lecture : bouton Calibrer.
+ - Configurer n'est plus nécessaire pour l'historique (demandé directement) :
+   les bougies 1 min / 5 s ne servent qu'à la bascule automatique.
+
+
+---------------------------------------------------------------------
+ 17. NOUVEAUTES er30 : DESSINS LIMITES AU GRAPHIQUE + DIAGNOSTIC
+---------------------------------------------------------------------
+ - Les zones ne sont plus dessinées sur le panneau d'achat, les boutons, les
+   fenêtres ni l'axe des prix : seulement sur la partie visible du graphique.
+ - Les zones suivent le graphique : lecture de l'échelle ~5 fois / s (~7 fois / s
+   pendant qu'on le déplace). Si la lecture a du retard, les zones s'estompent
+   puis disparaissent au lieu de rester figées. En calibrage manuel, elles sont
+   estompées (approximatives) : seules les zones tracées avec l'OUTIL de
+   Pocket Option restent vraiment attachées aux bougies.
+ - Outil Pocket Option : le rectangle est limité à la partie visible du graphique
+   (avant, un coin pouvait tomber sous le panneau d'achat et le tracé échouait).
+   Si la zone est trop grande pour la vue (zones 1 min sur un graphique 5 s) :
+   message "mets le graphique en 1 min".
+ - Console : _arachne.dbg() = ce que l'araignée voit du graphique (à envoyer si
+   l'échelle n'est pas lue) ; _arachne.explain() = zones, niveaux, ATR, signal.
+ - Panneau : "Dernier signal" affiche maintenant la raison (zone, motif).
+
+
+---------------------------------------------------------------------
+ 18. NOUVEAUTES er30 : LA STRATEGIE LZ DANS L'ORDRE
+---------------------------------------------------------------------
+ Relue dans strategy_lz.py. L'ordre de la stratégie :
+   ZONE (bougies 1 min) -> 1re CONDITION : la bougie 1 min (même en formation) ENTRE
+   dans la zone sans la casser -> CONFIRMATION sur les bougies 5 s (avalement, inside
+   bar, étoile, pin bar) -> ALERTE.
+ Avant, tout était évalué en même temps, sans état : alertes répétées, CALL / PUT
+ en désordre. Maintenant :
+ - Zone touchée en 1 min : la zone est ARMÉE (elle pulse, étiquette "ARMÉE (5 s)"),
+   l'araignée passe en bougies 5 s (si la bascule auto est active) et attend.
+ - Seule la zone armée peut produire une alerte. UNE alerte par armement, puis repos
+   de 60 s (durée de l'expiration). Désarmement si le prix repart (25 s) ou après 3 min.
+ - Après l'alerte (20 s) ou le désarmement : retour en bougies 1 min (graphique de
+   repos : les zones y sont tracées et visibles).
+ - Zone dessinée : la MÈCHE exacte de la bougie clé (pointe de la mèche -> début du
+   corps) en foncé ; l'extension aux niveaux voisins (règle de la stratégie) en clair,
+   en pointillés. Lecture de l'échelle : alignement vérifié (le prix actuel doit tomber
+   dans la dernière bougie) pour éviter un décalage d'une bougie.
+ - Console : _arachne.explain() donne aussi la zone armée.
+ Mesure sur 8 séries simulées de 3 h : ancien = 169 alertes dont 79 répétées en
+ moins d'une minute ; nouveau = 114 alertes, 0 répétée, 0 dans le mauvais sens.
